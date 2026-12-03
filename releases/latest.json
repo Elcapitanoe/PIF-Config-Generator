@@ -8,17 +8,17 @@
   "channels": {
     "beta": {
       "release": {
-        "tag": "v26.1113",
-        "name": "v26.1113",
-        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1113",
-        "published_at": "2026-11-13T03:41:52Z",
+        "tag": "v26.1203",
+        "name": "v26.1203",
+        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1203",
+        "published_at": "2026-12-03T00:09:16Z",
         "prerelease": false
       },
       "files": [
         {
-          "filename": "Akita_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Akita_beta_DP11.261030.003.json",
-          "sha256": "73ca2f6053e382e10c859f6c95ebfac8b5241cd45e6dc6973c52c0c4c0fa1b7e",
+          "filename": "Akita_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Akita_beta_DP11.261109.008.json",
+          "sha256": "a3d4cc1acb07b34a8a8d03d2b9b393f73bbe542daab535232cb3be9b7c596bc7",
           "size_bytes": 554,
           "content_type": "application/json",
           "channel": "beta",
@@ -27,9 +27,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Blazer_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Blazer_beta_DP11.261030.003.json",
-          "sha256": "ebd92307482db20e59f625c9d614af326798bdf8943f96c7ffe6cfd12d2eaa4d",
+          "filename": "Blazer_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Blazer_beta_DP11.261109.008.json",
+          "sha256": "faa804574f81e2ed036781f6b0ed33bae98e5a864464871ce41831ece0f18446",
           "size_bytes": 562,
           "content_type": "application/json",
           "channel": "beta",
@@ -38,9 +38,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Bluejay_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Bluejay_beta_DP11.261030.003.json",
-          "sha256": "330bd94b6a0efcec7fbd6a202f1a1a4b1f9aea50ff1a52d70ee5e9f276c27ab2",
+          "filename": "Bluejay_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Bluejay_beta_DP11.261109.008.json",
+          "sha256": "8420e8fc8ee1be8877ecb4254e5940a8ee75cc0ec69bed5f9e95577b6e86b2ca",
           "size_bytes": 562,
           "content_type": "application/json",
           "channel": "beta",
@@ -49,9 +49,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Caiman_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Caiman_beta_DP11.261030.003.json",
-          "sha256": "723d22c8e31982bde3aec245a9b53c139e67fc53f9e305003207ed6ea3976343",
+          "filename": "Caiman_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Caiman_beta_DP11.261109.008.json",
+          "sha256": "d4fff48bbe859849fcf8dd1ef32d0573d39a44c19ddcf6a508bde9256b7d0341",
           "size_bytes": 561,
           "content_type": "application/json",
           "channel": "beta",
@@ -60,9 +60,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Cheetah_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Cheetah_beta_DP11.261030.003.json",
-          "sha256": "8bf366f4e61dc379a02a003144df8294b2ba1012d704593a0aa7282b626e02a1",
+          "filename": "Cheetah_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Cheetah_beta_DP11.261109.008.json",
+          "sha256": "8709103de0d9ce02ea2d7ce6914166717105432b27095db01013999179429bab",
           "size_bytes": 565,
           "content_type": "application/json",
           "channel": "beta",
@@ -71,9 +71,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Comet_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Comet_beta_DP11.261030.003.json",
-          "sha256": "f9088a7bedd0718ecfd64560752f7a80eb6d8006ed89cbb22331378291320962",
+          "filename": "Comet_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Comet_beta_DP11.261109.008.json",
+          "sha256": "f6fd73aacc90e52fe4f69188c6e7e33052d7ee6c1401ae80e6a2410ed48dc326",
           "size_bytes": 562,
           "content_type": "application/json",
           "channel": "beta",
@@ -82,9 +82,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Cubs_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Cubs_beta_DP11.261030.003.json",
-          "sha256": "2dd01539849d08ca83029572fe302402961f45888f6b05f1a25fcf3e05067ac6",
+          "filename": "Cubs_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Cubs_beta_DP11.261109.008.json",
+          "sha256": "94ba81563653c36878bbd1fa16cdf3e16a669dbcddd9efdb4209912eecf23db2",
           "size_bytes": 550,
           "content_type": "application/json",
           "channel": "beta",
@@ -93,9 +93,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Felix_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Felix_beta_DP11.261030.003.json",
-          "sha256": "c2122de52c99ddd52141fc91ff95aff5a3d11a45d3a52a7a5f89f3b2cf98bd78",
+          "filename": "Felix_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Felix_beta_DP11.261109.008.json",
+          "sha256": "1509ece47899af9d4126f2436de06ca0dcbd9d9df231cff58c7b4e8cad65e147",
           "size_bytes": 556,
           "content_type": "application/json",
           "channel": "beta",
@@ -104,9 +104,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Frankel_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Frankel_beta_DP11.261030.003.json",
-          "sha256": "4936432ab83290324dca81f3ba812156d1453b2e8a6b8136fc0cb6a8a1001328",
+          "filename": "Frankel_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Frankel_beta_DP11.261109.008.json",
+          "sha256": "b5a18209391c04d21b18ed2a8219443142ddd700ea48b1057f6c2acf33fbd0dc",
           "size_bytes": 562,
           "content_type": "application/json",
           "channel": "beta",
@@ -115,9 +115,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Grizzly_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Grizzly_beta_DP11.261030.003.json",
-          "sha256": "50633cc8765e8faca6e58b026c714583ac1e1edfb068f7c58e523137bd61f19e",
+          "filename": "Grizzly_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Grizzly_beta_DP11.261109.008.json",
+          "sha256": "98191a92e6466837f79b13d43dbe04d2aeacd68dcc745d8cc246e70f34b3891d",
           "size_bytes": 566,
           "content_type": "application/json",
           "channel": "beta",
@@ -126,9 +126,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Husky_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Husky_beta_DP11.261030.003.json",
-          "sha256": "206920f1d63072f01d5aaf6acc9731f8057968bd3169f78f215c14bb99bb6a19",
+          "filename": "Husky_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Husky_beta_DP11.261109.008.json",
+          "sha256": "ccfe4280a94e83d48e95ab8dbda271a049a71d05cc992593f62d1661072fb90d",
           "size_bytes": 557,
           "content_type": "application/json",
           "channel": "beta",
@@ -137,9 +137,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Kodiak_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Kodiak_beta_DP11.261030.003.json",
-          "sha256": "cba4619757eb2673bb83bb293d419ae0b6bc60e7f0ed8bf1f6ab67b549df0032",
+          "filename": "Kodiak_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Kodiak_beta_DP11.261109.008.json",
+          "sha256": "a7a16cac5062ec743f46fe159b39fe1ea3e1b00f4e1e4fe77d58d79c1df1655a",
           "size_bytes": 565,
           "content_type": "application/json",
           "channel": "beta",
@@ -148,9 +148,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Komodo_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Komodo_beta_DP11.261030.003.json",
-          "sha256": "fc3f6686d846653dbd00d2e4251016b76ba180587a0b278ac44cff4c86c51628",
+          "filename": "Komodo_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Komodo_beta_DP11.261109.008.json",
+          "sha256": "80ca2952f12cfb40db1fa33c8271dbd216f1c7bfa39ed40385fc0391b8c8c190",
           "size_bytes": 564,
           "content_type": "application/json",
           "channel": "beta",
@@ -159,9 +159,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Lynx_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Lynx_beta_DP11.261030.003.json",
-          "sha256": "534585fd9529dad148c53eb550d608a86f17dde60e3c1cacf515c31ff908cf3a",
+          "filename": "Lynx_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Lynx_beta_DP11.261109.008.json",
+          "sha256": "46d3b46d06ec01764221a8eb7eb066cb1020ad499de4d2aacf59b0ff0bbee900",
           "size_bytes": 550,
           "content_type": "application/json",
           "channel": "beta",
@@ -170,9 +170,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Mustang_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Mustang_beta_DP11.261030.003.json",
-          "sha256": "100a8ea8d32ae83e78a6cf4bda136286f8c739eb5620efb2651f1cd0bf902fa5",
+          "filename": "Mustang_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Mustang_beta_DP11.261109.008.json",
+          "sha256": "96d29077015105f517c843cfb650a4eb05703fc442f14def0f4e75e44186c3f9",
           "size_bytes": 569,
           "content_type": "application/json",
           "channel": "beta",
@@ -181,9 +181,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Panther_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Panther_beta_DP11.261030.003.json",
-          "sha256": "ed669f2072ec278ed80e9aed1dffc2993b9d267e0b5929088b63c25a09e53377",
+          "filename": "Panther_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Panther_beta_DP11.261109.008.json",
+          "sha256": "798eea77185edfce5bdfe2edc579ad99f94ccde1a298a5dced686427168ee26b",
           "size_bytes": 561,
           "content_type": "application/json",
           "channel": "beta",
@@ -192,9 +192,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Rango_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Rango_beta_DP11.261030.003.json",
-          "sha256": "3052b2e67d5046d1cc31572a48e07a189a097775a980c61eb2d714907cb15548",
+          "filename": "Rango_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Rango_beta_DP11.261109.008.json",
+          "sha256": "cfec1296f49887c434e3542c486993c7df0b45579544d96f1ebb110affd99caa",
           "size_bytes": 563,
           "content_type": "application/json",
           "channel": "beta",
@@ -203,9 +203,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Shiba_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Shiba_beta_DP11.261030.003.json",
-          "sha256": "2df77c94aa2c702e84b4e8f7d6225981d9f3af45dff09a4bcc1dce9d49041521",
+          "filename": "Shiba_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Shiba_beta_DP11.261109.008.json",
+          "sha256": "25a9c5b4be4a0e9a0fefcbb993070e4b24ed08d8a2e62099f89d1645bc849bb7",
           "size_bytes": 553,
           "content_type": "application/json",
           "channel": "beta",
@@ -214,9 +214,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Stallion_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Stallion_beta_DP11.261030.003.json",
-          "sha256": "68ea47cab13b35599cf5214b0d0856d07db45a7aadb06d54c44bd9bd2fb5af8c",
+          "filename": "Stallion_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Stallion_beta_DP11.261109.008.json",
+          "sha256": "722910ace74ac62ffcafca63d67cffe83d904022387eddf6d599b3df25fb3dc3",
           "size_bytes": 567,
           "content_type": "application/json",
           "channel": "beta",
@@ -225,9 +225,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tangorpro_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Tangorpro_beta_DP11.261030.003.json",
-          "sha256": "804ada22478fc254a5b119cbfffb2c2e37f84177109a915b54799801fdc5b3ea",
+          "filename": "Tangorpro_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Tangorpro_beta_DP11.261109.008.json",
+          "sha256": "9490cb3da4b766f39061b251bc842d34e61bcc6c4735870812ad0be5e6868cb5",
           "size_bytes": 574,
           "content_type": "application/json",
           "channel": "beta",
@@ -236,9 +236,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tegu_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Tegu_beta_DP11.261030.003.json",
-          "sha256": "1d12c1ca909b7504b28e25328a8ea56ccbdb5b9fc9c783dca4846f0723782c1b",
+          "filename": "Tegu_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Tegu_beta_DP11.261109.008.json",
+          "sha256": "8b8507d3dc3c6c9deae8ee6883af8f533a000040eaadbb63214aebeb3ac95f49",
           "size_bytes": 550,
           "content_type": "application/json",
           "channel": "beta",
@@ -247,9 +247,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tokay_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Tokay_beta_DP11.261030.003.json",
-          "sha256": "e3db434828745c44ffe13a4c4f4d313770108bcf135b408a6f077faa122e4c0b",
+          "filename": "Tokay_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Tokay_beta_DP11.261109.008.json",
+          "sha256": "11365c91b11b1b01462552f26f83eb492eac36c9ff355bf418377855b283f4e3",
           "size_bytes": 553,
           "content_type": "application/json",
           "channel": "beta",
@@ -258,9 +258,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Yogi_beta_DP11.261030.003.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1113/Yogi_beta_DP11.261030.003.json",
-          "sha256": "c35854902dadd3afeb8248e818b1fc91b17e295871f46531724427d921958852",
+          "filename": "Yogi_beta_DP11.261109.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1203/Yogi_beta_DP11.261109.008.json",
+          "sha256": "9d9c7cf254ac44498844a9ff754cd3050b36e83a3ae5135b7fbb029376af4723",
           "size_bytes": 559,
           "content_type": "application/json",
           "channel": "beta",
