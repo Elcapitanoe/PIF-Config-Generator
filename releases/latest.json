@@ -261,17 +261,17 @@
     },
     "stable": {
       "release": {
-        "tag": "v26.1115",
-        "name": "v26.1115",
-        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1115",
-        "published_at": "2026-11-15T09:00:31Z",
+        "tag": "v26.1206",
+        "name": "v26.1206",
+        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1206",
+        "published_at": "2026-12-06T07:33:27Z",
         "prerelease": false
       },
       "files": [
         {
-          "filename": "Akita_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Akita_CP4A.261105.040.A1.json",
-          "sha256": "739eec7b71e5ccdb1be63b1c90c8d1a75686a7d6174307d6023da46eba974783",
+          "filename": "Akita_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Akita_CP4A.261205.008.B2.json",
+          "sha256": "ca0e614a3ec3e8be028479d56eb328fa4f5dc1cf2fd7d2e5c328909c0c386ba8",
           "size_bytes": 550,
           "content_type": "application/json",
           "channel": "stable",
@@ -280,9 +280,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Blazer_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Blazer_CP4A.261105.040.A1.json",
-          "sha256": "933dc3f4c6ae7c7b124e41e4aae53e7e4b712ced65bd63a30a15960725d65793",
+          "filename": "Blazer_CP4A.261205.008.B3.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Blazer_CP4A.261205.008.B3.json",
+          "sha256": "2b108c7b6f0c655f9149f5dba5c86660836414d41ee53d68c03f68bd612ba2e5",
           "size_bytes": 558,
           "content_type": "application/json",
           "channel": "stable",
@@ -291,9 +291,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Bluejay_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Bluejay_CP4A.261105.040.A1.json",
-          "sha256": "544b0faa444598c60253d59c17fced8e3935308215f0dd296722e8e1057014fd",
+          "filename": "Bluejay_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Bluejay_CP4A.261205.008.B2.json",
+          "sha256": "5b0af7ed312049bcbf2b0638ba1b2ad2cbce0655ded047421e652b98121236a8",
           "size_bytes": 558,
           "content_type": "application/json",
           "channel": "stable",
@@ -302,9 +302,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Caiman_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Caiman_CP4A.261105.040.A1.json",
-          "sha256": "ad814539f628c953bbb92033e78ac68270ab3c3f7d23b86e7a61130c04cddc84",
+          "filename": "Caiman_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Caiman_CP4A.261205.008.B2.json",
+          "sha256": "88157c2d30879b4d126a30d76047870881bede46067e9725a7f21608fcd95602",
           "size_bytes": 557,
           "content_type": "application/json",
           "channel": "stable",
@@ -313,9 +313,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Cheetah_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Cheetah_CP4A.261105.040.A1.json",
-          "sha256": "bcccfad119cc0e0bf4fd2bb7088c70644f848a9c29b731b93504b44bd0eb0102",
+          "filename": "Cheetah_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Cheetah_CP4A.261205.008.B2.json",
+          "sha256": "c0d722368c630d4cebe8a79e76f917b96afbd28b3bf40515bf9161a94ac3e737",
           "size_bytes": 561,
           "content_type": "application/json",
           "channel": "stable",
@@ -324,9 +324,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Comet_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Comet_CP4A.261105.040.A1.json",
-          "sha256": "233a7be18c8c6bf8ffa44721ea524433fb9b4554ac8f4b005c3cab009f4ead21",
+          "filename": "Comet_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Comet_CP4A.261205.008.B2.json",
+          "sha256": "6cc7a3ea0ae82d3578e956cc1826486537806b74bdc7258ebf66e28f4771c55b",
           "size_bytes": 558,
           "content_type": "application/json",
           "channel": "stable",
@@ -335,9 +335,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Cubs_CP4A.261105.040.D1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Cubs_CP4A.261105.040.D1.json",
-          "sha256": "dde9765cac0b246716a7e9b76a7d61d6be4cc1d8312b6b14b384901da1959310",
+          "filename": "Cubs_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Cubs_CP4A.261205.008.B2.json",
+          "sha256": "5bd0ef7d2b4fe02427b780f85ac412c1b38929f17c462cf381936d74b6f0d0df",
           "size_bytes": 546,
           "content_type": "application/json",
           "channel": "stable",
@@ -346,9 +346,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Felix_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Felix_CP4A.261105.040.A1.json",
-          "sha256": "2205253d0bb561ee78d1687a1e0afbc0d74543b747a710d6eaeb521ae8818fe3",
+          "filename": "Felix_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Felix_CP4A.261205.008.B2.json",
+          "sha256": "f3bc6e4acda96f65e28f85a8ac8ad4d27d5feaed9db94a23988897f05b56a6bb",
           "size_bytes": 552,
           "content_type": "application/json",
           "channel": "stable",
@@ -357,9 +357,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Frankel_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Frankel_CP4A.261105.040.A1.json",
-          "sha256": "ed8c80cfc2405dd14f024520f80a2d823afbb0d36405788a923018906055b647",
+          "filename": "Frankel_CP4A.261205.008.B3.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Frankel_CP4A.261205.008.B3.json",
+          "sha256": "0fa98e9347a8de9e41c3e1984f88b692d509e807d4ecd0ab59b175b28f687dd4",
           "size_bytes": 558,
           "content_type": "application/json",
           "channel": "stable",
@@ -368,9 +368,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Grizzly_CP4A.261105.040.D1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Grizzly_CP4A.261105.040.D1.json",
-          "sha256": "69545ecebe5af26e3c3ef00a76a82ed7d8a242b0b20a8a3034d2b8c71da7e745",
+          "filename": "Grizzly_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Grizzly_CP4A.261205.008.B2.json",
+          "sha256": "fa04d577f2c0bff5597c0c58dd7b55e52f4375ad3e344f99f3a9373ef1a4c287",
           "size_bytes": 562,
           "content_type": "application/json",
           "channel": "stable",
@@ -379,9 +379,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Husky_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Husky_CP4A.261105.040.A1.json",
-          "sha256": "67450060ea974b0f0bb81d4770c78d2f31fecf71eca7884650dad76461316a8e",
+          "filename": "Husky_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Husky_CP4A.261205.008.B2.json",
+          "sha256": "75df7af29a234319ba57591bae2a7b06704a9e96c0ef72c71580bbe52bc93ef4",
           "size_bytes": 553,
           "content_type": "application/json",
           "channel": "stable",
@@ -390,9 +390,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Kodiak_CP4A.261105.040.D1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Kodiak_CP4A.261105.040.D1.json",
-          "sha256": "12124338111ed011ffec9dac6b5c83cc3ebfa7d8018e3e73dc566495254ae62e",
+          "filename": "Kodiak_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Kodiak_CP4A.261205.008.B2.json",
+          "sha256": "0899c3b5ad078b27302406d0ec44fb005af4428d6517fcdcaa7628e9d1ada444",
           "size_bytes": 561,
           "content_type": "application/json",
           "channel": "stable",
@@ -401,9 +401,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Komodo_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Komodo_CP4A.261105.040.A1.json",
-          "sha256": "6353b396299f6eda6e3970e3301313daf529ec51b15130c5e87be7eeb40a83bb",
+          "filename": "Komodo_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Komodo_CP4A.261205.008.B2.json",
+          "sha256": "2971f6ed4fb4b82b57c81216af40302274b146ea07674b84824e85f01d290cc5",
           "size_bytes": 560,
           "content_type": "application/json",
           "channel": "stable",
@@ -412,9 +412,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Lynx_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Lynx_CP4A.261105.040.A1.json",
-          "sha256": "3e96ef09f8b65281da338fe8b9f6b147fca353f4b5235308cb829e5d127be5f1",
+          "filename": "Lynx_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Lynx_CP4A.261205.008.B2.json",
+          "sha256": "aeb588338bf1c6685d891ca99b44204d25aab2bef333b09fe323c72c3699c045",
           "size_bytes": 546,
           "content_type": "application/json",
           "channel": "stable",
@@ -423,9 +423,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Mustang_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Mustang_CP4A.261105.040.A1.json",
-          "sha256": "39b998585e6c4bf808f7cf5b4e0b3bd1e69969877a6edb3ebe0afb9f84135802",
+          "filename": "Mustang_CP4A.261205.008.B3.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Mustang_CP4A.261205.008.B3.json",
+          "sha256": "7283f98b690540994f15f35828db1d340e975b3a979210102f58fab1c11f6a94",
           "size_bytes": 565,
           "content_type": "application/json",
           "channel": "stable",
@@ -434,9 +434,20 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Panther_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Panther_CP4A.261105.040.A1.json",
-          "sha256": "860675ca7118c40588fa1fb92525acfddf5a075112caecf855872d34878e5afa",
+          "filename": "Oriole_CP3A.261005.002.A2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Oriole_CP3A.261005.002.A2.json",
+          "sha256": "34eade32bba0747d75cbab4c14a983fb236e7fb768347f42cc7bd1abd565691d",
+          "size_bytes": 553,
+          "content_type": "application/json",
+          "channel": "stable",
+          "codename": "oriole",
+          "device_name": "Pixel 6",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Panther_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Panther_CP4A.261205.008.B2.json",
+          "sha256": "6f15022ffb5488d75658552d01bf12873b56fa84b30a5dce398a61b49a4d7cfd",
           "size_bytes": 557,
           "content_type": "application/json",
           "channel": "stable",
@@ -445,9 +456,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Rango_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Rango_CP4A.261105.040.A1.json",
-          "sha256": "645369e9147490083919d535a3a3fe59670cb1841f96b6995ba67a7f97681b2c",
+          "filename": "Rango_CP4A.261205.008.B3.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Rango_CP4A.261205.008.B3.json",
+          "sha256": "baebc651cda80a260bc24c6cd00bd3e23081c8afd2239d50bdde1308e8d9cc2b",
           "size_bytes": 559,
           "content_type": "application/json",
           "channel": "stable",
@@ -456,9 +467,20 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Shiba_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Shiba_CP4A.261105.040.A1.json",
-          "sha256": "58641d537461b396ff2fc294e6d2d594b65d141d28b4e2e5733f510f50e771a7",
+          "filename": "Raven_CP3A.261005.002.A2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Raven_CP3A.261005.002.A2.json",
+          "sha256": "a0fbe758bdd63a24e8287a9eefbf65ec95d6fa95ed87faedab64d76c49f9d476",
+          "size_bytes": 553,
+          "content_type": "application/json",
+          "channel": "stable",
+          "codename": "raven",
+          "device_name": "Pixel 6 Pro",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Shiba_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Shiba_CP4A.261205.008.B2.json",
+          "sha256": "229fc8b97a752cd49bdfeda814c946b82ce6caa76e3d239bd8c2246ce48a2d8e",
           "size_bytes": 549,
           "content_type": "application/json",
           "channel": "stable",
@@ -467,9 +489,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Stallion_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Stallion_CP4A.261105.040.A1.json",
-          "sha256": "9011e8f26523efb6aa0349939ac684350bd81124e796f5ad93b1d8e3ea3800ff",
+          "filename": "Stallion_CP4A.261205.008.B4.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Stallion_CP4A.261205.008.B4.json",
+          "sha256": "965033472d34a38d522ce973137aaeac66295088f6cc3cad7a036265fda38da7",
           "size_bytes": 563,
           "content_type": "application/json",
           "channel": "stable",
@@ -478,9 +500,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tangorpro_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Tangorpro_CP4A.261105.040.A1.json",
-          "sha256": "1c7988386ab1fc6481487970e5197ab24d3f7bfb2ffb006aa77176a5dfae8f49",
+          "filename": "Tangorpro_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Tangorpro_CP4A.261205.008.B2.json",
+          "sha256": "7521110ac33ab8b3145d1644b797a82169b32409905da01546f6d5b99bceb814",
           "size_bytes": 570,
           "content_type": "application/json",
           "channel": "stable",
@@ -489,9 +511,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tegu_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Tegu_CP4A.261105.040.A1.json",
-          "sha256": "3ef4c5898b7ab34d7d6a800922a64e7ca2315eb4eaa70203d7cc3a98c9e95735",
+          "filename": "Tegu_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Tegu_CP4A.261205.008.B2.json",
+          "sha256": "8b7a5a30688bb008d4416dd0214da90c3099bae2d12637cc62f447a8fd896d6c",
           "size_bytes": 546,
           "content_type": "application/json",
           "channel": "stable",
@@ -500,9 +522,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tokay_CP4A.261105.040.A1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Tokay_CP4A.261105.040.A1.json",
-          "sha256": "6e3f8baf7e16603107e84e0a187b5a642f83292cc8dae05f47d6361fcbed9196",
+          "filename": "Tokay_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Tokay_CP4A.261205.008.B2.json",
+          "sha256": "ad2d41ce4a7c2b8a937b08a25a4133bdebe252cd03e697baead8371c2b228877",
           "size_bytes": 549,
           "content_type": "application/json",
           "channel": "stable",
@@ -511,9 +533,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Yogi_CP4A.261105.040.D1.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1115/Yogi_CP4A.261105.040.D1.json",
-          "sha256": "b64610969dd4927d1614d58d586d2631792aff30ff448730b2be9896be99c9a1",
+          "filename": "Yogi_CP4A.261205.008.B2.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1206/Yogi_CP4A.261205.008.B2.json",
+          "sha256": "c4c15bb923476e7c71bc1d806cba7c185cb3cf01ff2265d1f020a00319d69bb6",
           "size_bytes": 555,
           "content_type": "application/json",
           "channel": "stable",
