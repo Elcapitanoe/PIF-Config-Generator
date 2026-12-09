@@ -3,11 +3,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from pydantic import ValidationError
+
 from pif_generator.builder import ProfileBuilder, PropParser
 from pif_generator.cli import parse_assets_json
 from pif_generator.models import ChannelType, ExtendedPIFProfile, LegacyPIFProfile
 from pif_generator.pipeline import PIFPipeline
-
 
 SAMPLE_PROP = """
 ro.product.manufacturer=Google
@@ -27,10 +28,20 @@ ro.debuggable=0
 
 class TestPIFBuilder(unittest.TestCase):
     def test_parse_assets_json_validates_descriptor_shape(self):
-        assets = parse_assets_json('[{"name":"device.zip","url":"https://example.test/device.zip"}]')
-        self.assertEqual(assets, [{"name": "device.zip", "url": "https://example.test/device.zip"}])
+        assets = parse_assets_json(
+            '[{"name":"device.zip","url":"https://example.test/device.zip"}]'
+        )
+        self.assertEqual(
+            assets,
+            [{"name": "device.zip", "url": "https://example.test/device.zip"}],
+        )
 
-        for raw in ('{}', '[null]', '[{"name":"device.zip"}]', '[{"name":" ","url":"x"}]'):
+        for raw in (
+            "{}",
+            "[null]",
+            '[{"name":"device.zip"}]',
+            '[{"name":" ","url":"x"}]',
+        ):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 parse_assets_json(raw)
 
@@ -82,7 +93,7 @@ class TestPIFBuilder(unittest.TestCase):
     def test_invalid_sdk_validation(self):
         props = PropParser.parse(SAMPLE_PROP)
         props["ro.product.first_api_level"] = "10"
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValidationError):
             ProfileBuilder.build_extended(props)
 
     def test_invalid_security_patch_validation(self):
@@ -97,15 +108,39 @@ class TestPIFBuilder(unittest.TestCase):
             stable = PIFPipeline(channel=ChannelType.STABLE, output_dir=Path(tmp_dir))
             beta = PIFPipeline(channel=ChannelType.BETA, output_dir=Path(tmp_dir))
 
-            stable_path = stable.process_zip_url("komodo_DP11.261016.003.zip", "https://example.test/komodo.zip")
-            beta_path = beta.process_zip_url("komodo_beta_DP11.261016.003.zip", "https://example.test/komodo.zip")
+            stable_path = stable.process_zip_url(
+                "komodo_DP11.261016.003.zip", "https://example.test/komodo.zip"
+            )
+            beta_path = beta.process_zip_url(
+                "komodo_beta_DP11.261016.003.zip", "https://example.test/komodo.zip"
+            )
 
             self.assertEqual(stable_path.name, "komodo_DP11.261016.003.json")
             self.assertEqual(beta_path.name, "komodo_beta_DP11.261016.003.json")
             self.assertNotEqual(stable_path, beta_path)
 
-            untagged_beta = beta.process_zip_url("komodo.zip", "https://example.test/komodo.zip")
+            untagged_beta = beta.process_zip_url(
+                "komodo.zip", "https://example.test/komodo.zip"
+            )
             self.assertEqual(untagged_beta.name, "komodo_beta.json")
+
+    @patch("pif_generator.pipeline.Extractor.from_url", return_value=SAMPLE_PROP)
+    def test_process_zip_batch_preserves_order(self, _from_url):
+        assets = [
+            {"name": "akita.zip", "url": "https://example.test/akita.zip"},
+            {"name": "komodo.zip", "url": "https://example.test/komodo.zip"},
+            {"name": "tokay.zip", "url": "https://example.test/tokay.zip"},
+        ]
+        with TemporaryDirectory() as tmp_dir:
+            pipeline = PIFPipeline(channel=ChannelType.BETA, output_dir=Path(tmp_dir))
+            paths = pipeline.process_zip_batch(assets, max_workers=3)
+
+            self.assertEqual(
+                [path.name for path in paths],
+                ["akita_beta.json", "komodo_beta.json", "tokay_beta.json"],
+            )
+            for path in paths:
+                self.assertTrue(path.is_file())
 
 
 if __name__ == "__main__":
