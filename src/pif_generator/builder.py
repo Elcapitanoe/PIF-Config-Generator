@@ -2,14 +2,16 @@ import io
 import re
 import zipfile
 from dataclasses import dataclass
-from typing import Dict
 
 import requests
 
 from .models import ExtendedPIFProfile, LegacyPIFProfile
 
+_BUILD_DATE_RE = re.compile(r"\.(\d{2})(\d{2})(\d{2})\.")
+_FINGERPRINT_BUILD_RE = re.compile(r"/([A-Z0-9]+\.\d{6}\.[^/]+)/")
 
-@dataclass(frozen=True)
+
+@dataclass(frozen=True, slots=True)
 class _SharedBuildProperties:
     fingerprint: str
     build_id: str
@@ -21,8 +23,8 @@ class _SharedBuildProperties:
 
 class PropParser:
     @staticmethod
-    def parse(content: str) -> Dict[str, str]:
-        props: Dict[str, str] = {}
+    def parse(content: str) -> dict[str, str]:
+        props: dict[str, str] = {}
         for line in content.splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
@@ -32,11 +34,12 @@ class PropParser:
         return props
 
     @staticmethod
-    def extract_first(props: Dict[str, str], *keys: str, default: str = "") -> str:
+    def extract_first(props: dict[str, str], *keys: str, default: str = "") -> str:
         for k in keys:
-            val = props.get(k, "").strip()
-            if val:
-                return val
+            if val := props.get(k):
+                stripped = val.strip()
+                if stripped:
+                    return stripped
         return default
 
 
@@ -49,14 +52,31 @@ class ProfileBuilder:
         "ro.bootimage.build.fingerprint",
         "ro.vendor.build.fingerprint",
     )
-    _EXTENDED_FINGERPRINT_KEYS = _LEGACY_FINGERPRINT_KEYS + ("ro.system_dlkm.build.fingerprint",)
+    _EXTENDED_FINGERPRINT_KEYS = (*_LEGACY_FINGERPRINT_KEYS, "ro.system_dlkm.build.fingerprint")
     _LEGACY_BUILD_ID_KEYS = (
         "ro.system_ext.build.id",
         "ro.system.build.id",
         "ro.build.id",
         "ro.vendor.build.id",
     )
-    _EXTENDED_BUILD_ID_KEYS = _LEGACY_BUILD_ID_KEYS + ("ro.system_dlkm.build.id",)
+    _EXTENDED_BUILD_ID_KEYS = (*_LEGACY_BUILD_ID_KEYS, "ro.system_dlkm.build.id")
+    _LEGACY_PRODUCT_KEYS = (
+        "ro.product.system_ext.name",
+        "ro.product.system.name",
+        "ro.build.product",
+        "ro.product.device",
+        "ro.product.name",
+        "ro.product.board",
+    )
+    _EXTENDED_PRODUCT_KEYS = (
+        "ro.product.system_ext.name",
+        "ro.product.system.name",
+        "ro.product.name",
+        "ro.build.product",
+        "ro.product.system_ext.device",
+        "ro.product.device",
+        "ro.product.board",
+    )
     _DEVICE_KEYS = (
         "ro.product.system_ext.device",
         "ro.product.system.device",
@@ -75,30 +95,14 @@ class ProfileBuilder:
 
     @classmethod
     def _shared_build_properties(
-        cls, props: Dict[str, str], *, extended: bool
+        cls, props: dict[str, str], *, extended: bool
     ) -> _SharedBuildProperties:
-        fingerprint_keys = cls._EXTENDED_FINGERPRINT_KEYS if extended else cls._LEGACY_FINGERPRINT_KEYS
-        build_id_keys = cls._EXTENDED_BUILD_ID_KEYS if extended else cls._LEGACY_BUILD_ID_KEYS
-        product_keys = (
-            (
-                "ro.product.system_ext.name",
-                "ro.product.system.name",
-                "ro.product.name",
-                "ro.build.product",
-                "ro.product.system_ext.device",
-                "ro.product.device",
-                "ro.product.board",
-            )
-            if extended
-            else (
-                "ro.product.system_ext.name",
-                "ro.product.system.name",
-                "ro.build.product",
-                "ro.product.device",
-                "ro.product.name",
-                "ro.product.board",
-            )
+        fingerprint_keys = (
+            cls._EXTENDED_FINGERPRINT_KEYS if extended else cls._LEGACY_FINGERPRINT_KEYS
         )
+        build_id_keys = cls._EXTENDED_BUILD_ID_KEYS if extended else cls._LEGACY_BUILD_ID_KEYS
+        product_keys = cls._EXTENDED_PRODUCT_KEYS if extended else cls._LEGACY_PRODUCT_KEYS
+
         fingerprint = PropParser.extract_first(props, *fingerprint_keys)
         build_id = PropParser.extract_first(props, *build_id_keys)
         product = PropParser.extract_first(props, *product_keys)
@@ -115,7 +119,7 @@ class ProfileBuilder:
         )
 
     @staticmethod
-    def extract_security_patch(props: Dict[str, str], fingerprint: str, build_id: str) -> str:
+    def extract_security_patch(props: dict[str, str], fingerprint: str, build_id: str) -> str:
         direct_patch = PropParser.extract_first(
             props,
             "ro.build.version.security_patch",
@@ -126,29 +130,28 @@ class ProfileBuilder:
             return direct_patch
 
         # Parse YYMMDD from build identifiers.
-        date_pattern = r"\.(\d{2})(\d{2})(\d{2})\."
-        if build_id:
-            match = re.search(date_pattern, build_id)
-            if match:
+        if build_id and (match := _BUILD_DATE_RE.search(build_id)):
+            y, m, d = match.groups()
+            return f"20{y}-{m}-{d}"
+
+        if (
+            fingerprint
+            and (fp_match := _FINGERPRINT_BUILD_RE.search(fingerprint))
+            and (match := _BUILD_DATE_RE.search(fp_match.group(1)))
+        ):
                 y, m, d = match.groups()
                 return f"20{y}-{m}-{d}"
-
-        if fingerprint:
-            fp_match = re.search(r"/([A-Z0-9]+\.\d{6}\.[^/]+)/", fingerprint)
-            if fp_match:
-                match = re.search(date_pattern, fp_match.group(1))
-                if match:
-                    y, m, d = match.groups()
-                    return f"20{y}-{m}-{d}"
 
         return direct_patch
 
     @classmethod
-    def build_legacy(cls, props: Dict[str, str]) -> LegacyPIFProfile:
+    def build_legacy(cls, props: dict[str, str]) -> LegacyPIFProfile:
         build = cls._shared_build_properties(props, extended=False)
 
         return LegacyPIFProfile(
-            MANUFACTURER=PropParser.extract_first(props, "ro.product.manufacturer", default="Google"),
+            MANUFACTURER=PropParser.extract_first(
+                props, "ro.product.manufacturer", default="Google"
+            ),
             MODEL=PropParser.extract_first(props, "ro.product.model", default="Unknown"),
             FINGERPRINT=build.fingerprint,
             BRAND=PropParser.extract_first(props, "ro.product.brand", default="google"),
@@ -159,7 +162,7 @@ class ProfileBuilder:
         )
 
     @classmethod
-    def build_extended(cls, props: Dict[str, str]) -> ExtendedPIFProfile:
+    def build_extended(cls, props: dict[str, str]) -> ExtendedPIFProfile:
         build = cls._shared_build_properties(props, extended=True)
         brand = PropParser.extract_first(
             props,
@@ -204,7 +207,7 @@ class ProfileBuilder:
             "ro.build.version.release_or_codename",
         )
         debuggable = PropParser.extract_first(props, "ro.debuggable", default="0")
-        is_debug = build_type in ["userdebug", "eng"] or debuggable == "1"
+        is_debug = build_type in ("userdebug", "eng") or debuggable == "1"
         return ExtendedPIFProfile(
             ID=build.build_id,
             BRAND=brand,
@@ -232,7 +235,13 @@ class Extractor:
         raise FileNotFoundError("Target 'system.prop' not found in ZIP archive")
 
     @classmethod
-    def from_url(cls, url: str, timeout: int = 120) -> str:
-        response = requests.get(url, timeout=timeout)
+    def from_url(
+        cls,
+        url: str,
+        timeout: int = 120,
+        session: requests.Session | None = None,
+    ) -> str:
+        client = session or requests
+        response = client.get(url, timeout=timeout)
         response.raise_for_status()
         return cls.from_zip_bytes(response.content)
