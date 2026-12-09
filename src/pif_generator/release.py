@@ -1,23 +1,32 @@
-import logging
-import os
 import hashlib
 import json
-import re
+import logging
+import os
+from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Literal
 
 import requests
 from github import Auth, Github, GithubException
+from requests.adapters import HTTPAdapter
 
 from . import __version__
-from .models import ChannelReleaseIndex, GeneratorMetadata, ReleaseIndex, ReleaseIndexFile, ReleaseMetadata
+from .models import (
+    ChannelReleaseIndex,
+    GeneratorMetadata,
+    ReleaseIndex,
+    ReleaseIndexFile,
+    ReleaseMetadata,
+)
+from .pipeline import channel_from_filename
 
 logger = logging.getLogger(__name__)
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class MonitoredRepo:
     owner: str
     name: str
@@ -31,7 +40,7 @@ DEFAULT_TARGETS = [
 
 
 class ReleaseManager:
-    def __init__(self, token: Optional[str] = None):
+    def __init__(self, token: str | None = None):
         self.token = token or os.getenv("GITHUB_TOKEN")
         if self.token:
             self.client = Github(auth=Auth.Token(self.token))
@@ -40,9 +49,9 @@ class ReleaseManager:
 
     def check_upstream_updates(
         self,
-        repos: Optional[List[MonitoredRepo]] = None,
+        repos: list[MonitoredRepo] | None = None,
         state_dir: Path = Path("state"),
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         targets = repos or DEFAULT_TARGETS
         state_dir = Path(state_dir)
         state_dir.mkdir(parents=True, exist_ok=True)
@@ -52,7 +61,11 @@ class ReleaseManager:
         for target in targets:
             full_repo_name = f"{target.owner}/{target.name}"
             tracker_file = state_dir / f"last_{target.channel}_tag.txt"
-            last_tag = tracker_file.read_text(encoding="utf-8").strip() if tracker_file.exists() else ""
+            last_tag = (
+                tracker_file.read_text(encoding="utf-8").strip()
+                if tracker_file.exists()
+                else ""
+            )
 
             repo = self.client.get_repo(full_repo_name)
             try:
@@ -75,10 +88,17 @@ class ReleaseManager:
             ]
 
             if not zip_assets:
-                logger.warning("Release %s on %s has no ZIP assets", current_tag, full_repo_name)
+                logger.warning(
+                    "Release %s on %s has no ZIP assets", current_tag, full_repo_name
+                )
                 continue
 
-            logger.info("Discovered new release %s on %s (%d assets)", current_tag, full_repo_name, len(zip_assets))
+            logger.info(
+                "Discovered new release %s on %s (%d assets)",
+                current_tag,
+                full_repo_name,
+                len(zip_assets),
+            )
             pending_releases.append({
                 "channel": target.channel,
                 "tag": current_tag,
@@ -91,7 +111,7 @@ class ReleaseManager:
     def publish_release(
         self,
         target_repo: str,
-        files: List[Path],
+        files: list[Path],
     ) -> None:
         if not self.token:
             raise ValueError("GitHub access token is required to publish releases.")
@@ -110,7 +130,7 @@ class ReleaseManager:
             raise ValueError("Release artifact names must be unique.")
 
         repo = self.client.get_repo(target_repo)
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         date_str = now.strftime("%Y-%m-%d")
 
         release_tag = f"v{now:%y.%m%d}"
@@ -157,33 +177,69 @@ class ReleaseManager:
                 failed_uploads.append(path.name)
 
         if failed_uploads:
-            names = ", ".join(failed_uploads)
-            raise RuntimeError(f"Failed to upload release artifact(s): {names}")
+            failed_names = ", ".join(failed_uploads)
+            raise RuntimeError(f"Failed to upload release artifact(s): {failed_names}")
 
-        logger.info("Upload completed. Uploaded: %d, Skipped: %d, Total: %d", uploaded, skipped, len(paths))
+        logger.info(
+            "Upload completed. Uploaded: %d, Skipped: %d, Total: %d",
+            uploaded,
+            skipped,
+            len(paths),
+        )
 
     def build_release_index(
         self,
         target_repo: str,
-        release_tag: Optional[str] = None,
-        generator_commit: Optional[str] = None,
-        workflow_run_url: Optional[str] = None,
+        release_tag: str | None = None,
+        generator_commit: str | None = None,
+        workflow_run_url: str | None = None,
+        max_workers: int = 8,
     ) -> ReleaseIndex:
         """Select the newest published release containing assets for each channel."""
         repo = self.client.get_repo(target_repo)
-        releases = [repo.get_release(release_tag)] if release_tag else list(repo.get_releases())
-        selected = self._select_latest_channel_releases(releases)
+        releases: Iterable[Any] = (
+            [repo.get_release(release_tag)] if release_tag else repo.get_releases()
+        )
+        selected = self._select_latest_channel_releases(
+            releases, stop_when_complete=release_tag is None
+        )
         if not selected:
-            raise ValueError("No published JSON profile assets were found for stable or beta channels.")
-
-        channels = {}
-        for channel in sorted(selected):
-            release, assets = selected[channel]
-            files = [self._build_index_file(asset) for asset in assets]
-            channels[channel] = ChannelReleaseIndex(
-                release=self._release_metadata(release),
-                files=files,
+            raise ValueError(
+                "No published JSON profile assets were found for stable or beta channels."
             )
+
+        total_assets = sum(len(assets) for _, assets in selected.values())
+        workers = max(1, min(max_workers, total_assets))
+        channels: dict[str, ChannelReleaseIndex] = {}
+
+        with requests.Session() as session:
+            adapter = HTTPAdapter(pool_connections=workers, pool_maxsize=workers)
+            session.mount("https://", adapter)
+            session.mount("http://", adapter)
+
+            if workers == 1:
+                for channel in sorted(selected):
+                    release, assets = selected[channel]
+                    files = [self._build_index_file(asset, session=session) for asset in assets]
+                    channels[channel] = ChannelReleaseIndex(
+                        release=self._release_metadata(release),
+                        files=files,
+                    )
+            else:
+                with ThreadPoolExecutor(max_workers=workers) as executor:
+                    futures_by_channel = {
+                        channel: [
+                            executor.submit(self._build_index_file, asset, session)
+                            for asset in selected[channel][1]
+                        ]
+                        for channel in sorted(selected)
+                    }
+                    for channel, futures in futures_by_channel.items():
+                        release = selected[channel][0]
+                        channels[channel] = ChannelReleaseIndex(
+                            release=self._release_metadata(release),
+                            files=[future.result() for future in futures],
+                        )
 
         return ReleaseIndex(
             generator=GeneratorMetadata(
@@ -196,13 +252,18 @@ class ReleaseManager:
             channels=channels,
         )
 
-    def _select_latest_channel_releases(self, releases: List[Any]) -> Dict[str, Any]:
-        selected = {}
+    def _select_latest_channel_releases(
+        self,
+        releases: Iterable[Any],
+        *,
+        stop_when_complete: bool = False,
+    ) -> dict[str, Any]:
+        selected: dict[str, tuple[datetime, Any, list[Any]]] = {}
         for release in releases:
             if getattr(release, "draft", False):
                 continue
 
-            assets_by_channel = {"stable": [], "beta": []}
+            assets_by_channel: dict[str, list[Any]] = {"stable": [], "beta": []}
             for asset in release.get_assets():
                 if not asset.name.lower().endswith(".json"):
                     continue
@@ -216,12 +277,21 @@ class ReleaseManager:
                 current = selected.get(channel)
                 candidate_key = self._release_datetime(release)
                 if current is None or candidate_key > current[0]:
-                    selected[channel] = (candidate_key, release, sorted(assets, key=lambda asset: asset.name))
+                    selected[channel] = (
+                        candidate_key,
+                        release,
+                        sorted(assets, key=lambda asset: asset.name),
+                    )
+
+            if stop_when_complete and len(selected) == 2:
+                break
 
         return {channel: (value[1], value[2]) for channel, value in selected.items()}
 
-    def _build_index_file(self, asset: Any) -> ReleaseIndexFile:
-        content = self._download_asset(asset.browser_download_url)
+    def _build_index_file(
+        self, asset: Any, session: requests.Session | None = None
+    ) -> ReleaseIndexFile:
+        content = self._download_asset(asset.browser_download_url, session=session)
         profile_metadata = self._read_profile_metadata(asset.name, content)
         return ReleaseIndexFile(
             filename=asset.name,
@@ -237,7 +307,11 @@ class ReleaseManager:
     def _release_metadata(release: Any) -> ReleaseMetadata:
         return ReleaseMetadata(
             tag=release.tag_name,
-            name=(getattr(release, "title", None) or getattr(release, "name", None) or release.tag_name),
+            name=(
+                getattr(release, "title", None)
+                or getattr(release, "name", None)
+                or release.tag_name
+            ),
             url=release.html_url,
             published_at=ReleaseManager._format_datetime(
                 getattr(release, "published_at", None) or getattr(release, "created_at", None)
@@ -249,10 +323,10 @@ class ReleaseManager:
     def _release_datetime(release: Any) -> datetime:
         value = getattr(release, "published_at", None) or getattr(release, "created_at", None)
         if value is None:
-            return datetime.min.replace(tzinfo=timezone.utc)
+            return datetime.min.replace(tzinfo=UTC)
         if value.tzinfo is None:
-            return value.replace(tzinfo=timezone.utc)
-        return value.astimezone(timezone.utc)
+            return value.replace(tzinfo=UTC)
+        return value.astimezone(UTC)
 
     @staticmethod
     def write_release_index(index: ReleaseIndex, output_path: Path) -> bool:
@@ -267,12 +341,15 @@ class ReleaseManager:
         output_path.write_text(serialized, encoding="utf-8")
         return True
 
-    def _download_asset(self, url: str) -> bytes:
+    def _download_asset(
+        self, url: str, session: requests.Session | None = None
+    ) -> bytes:
         headers = {"Accept": "application/octet-stream"}
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
 
-        response = requests.get(url, headers=headers, timeout=120)
+        client = session or requests
+        response = client.get(url, headers=headers, timeout=120)
         response.raise_for_status()
         return response.content
 
@@ -286,7 +363,7 @@ class ReleaseManager:
         return hashlib.sha256(content).hexdigest()
 
     @staticmethod
-    def _read_profile_metadata(filename: str, content: bytes) -> Dict[str, Optional[str]]:
+    def _read_profile_metadata(filename: str, content: bytes) -> dict[str, str | None]:
         if not filename.lower().endswith(".json"):
             return {}
 
@@ -302,16 +379,13 @@ class ReleaseManager:
         }
 
     @staticmethod
-    def _channel_from_filename(filename: str) -> Optional[str]:
-        tokens = re.split(r"[_\-.]+", Path(filename).stem.lower())
-        if "beta" in tokens:
-            return "beta"
-        return "stable"
+    def _channel_from_filename(filename: str) -> str | None:
+        return channel_from_filename(filename)
 
     @staticmethod
-    def _format_datetime(value: Optional[datetime]) -> Optional[str]:
+    def _format_datetime(value: datetime | None) -> str | None:
         if value is None:
             return None
         if value.tzinfo is None:
-            value = value.replace(tzinfo=timezone.utc)
-        return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+            value = value.replace(tzinfo=UTC)
+        return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
