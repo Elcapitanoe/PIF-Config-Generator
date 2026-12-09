@@ -1,6 +1,5 @@
 from datetime import date
-from enum import Enum
-from typing import Dict, List, Optional
+from enum import StrEnum
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -15,12 +14,18 @@ def validate_iso_date(value: str) -> str:
     return value
 
 
-class OutputFormat(str, Enum):
+def validate_min_api_level(value: str, field_name: str) -> str:
+    if not value.isdigit() or int(value) < 21:
+        raise ValueError(f"Invalid {field_name} (must be integer >= 21): {value}")
+    return value
+
+
+class OutputFormat(StrEnum):
     EXTENDED = "extended"
     LEGACY = "legacy"
 
 
-class ChannelType(str, Enum):
+class ChannelType(StrEnum):
     STABLE = "stable"
     BETA = "beta"
 
@@ -29,15 +34,15 @@ class GeneratorMetadata(BaseModel):
     name: str
     repository: str
     version: str
-    commit: Optional[str] = None
-    workflow_run_url: Optional[str] = None
+    commit: str | None = None
+    workflow_run_url: str | None = None
 
 
 class ReleaseMetadata(BaseModel):
     tag: str
     name: str
     url: str
-    published_at: Optional[str] = None
+    published_at: str | None = None
     prerelease: bool = False
 
 
@@ -47,21 +52,21 @@ class ReleaseIndexFile(BaseModel):
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     size_bytes: int = Field(ge=0)
     content_type: str
-    channel: Optional[str] = None
-    codename: Optional[str] = None
-    device_name: Optional[str] = None
-    manufacturer: Optional[str] = None
+    channel: str | None = None
+    codename: str | None = None
+    device_name: str | None = None
+    manufacturer: str | None = None
 
 
 class ChannelReleaseIndex(BaseModel):
     release: ReleaseMetadata
-    files: List[ReleaseIndexFile]
+    files: list[ReleaseIndexFile]
 
 
 class ReleaseIndex(BaseModel):
     schema_version: int = 2
     generator: GeneratorMetadata
-    channels: Dict[str, ChannelReleaseIndex]
+    channels: dict[str, ChannelReleaseIndex]
 
 
 class LegacyPIFProfile(BaseModel):
@@ -77,9 +82,7 @@ class LegacyPIFProfile(BaseModel):
     @field_validator("FIRST_API_LEVEL")
     @classmethod
     def validate_api_level(cls, v: str) -> str:
-        if not v.isdigit() or int(v) < 21:
-            raise ValueError(f"Invalid FIRST_API_LEVEL (must be integer >= 21): {v}")
-        return v
+        return validate_min_api_level(v, "FIRST_API_LEVEL")
 
     @field_validator("SECURITY_PATCH")
     @classmethod
@@ -112,9 +115,7 @@ class ExtendedPIFProfile(BaseModel):
     @field_validator("DEVICE_INITIAL_SDK_INT")
     @classmethod
     def validate_initial_sdk(cls, v: str) -> str:
-        if not v.isdigit() or int(v) < 21:
-            raise ValueError(f"Invalid DEVICE_INITIAL_SDK_INT (must be integer >= 21): {v}")
-        return v
+        return validate_min_api_level(v, "DEVICE_INITIAL_SDK_INT")
 
     @field_validator("SECURITY_PATCH")
     @classmethod
