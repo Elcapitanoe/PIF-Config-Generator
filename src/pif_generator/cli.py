@@ -2,11 +2,9 @@ import argparse
 import json
 import logging
 import os
-import zipfile
 from pathlib import Path
 from urllib.parse import urlparse
 
-import requests
 from .models import ChannelType, OutputFormat
 from .pipeline import PIFPipeline
 from .release import ReleaseManager
@@ -60,24 +58,17 @@ def handle_build(args: argparse.Namespace) -> None:
 
     if args.assets_json:
         assets = parse_assets_json(args.assets_json)
-
-        generated_paths = []
-        failures = []
-        for item in assets:
-            try:
-                dest = pipeline.process_zip_url(item["name"], item["url"])
-                generated_paths.append(str(dest))
-            except (OSError, ValueError, zipfile.BadZipFile, requests.RequestException) as exc:
-                logging.error("Failed processing %s: %s", item["name"], exc)
-                failures.append(f"{item['name']} ({exc})")
-
-        if failures:
-            raise RuntimeError(f"Failed to build profile(s): {'; '.join(failures)}")
+        generated_paths = pipeline.process_zip_batch(assets)
         if not generated_paths:
             raise ValueError("No profiles were generated from --assets-json.")
 
         if args.manifest:
-            Path(args.manifest).write_text("\n".join(generated_paths), encoding="utf-8")
+            manifest_path = Path(args.manifest)
+            manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            manifest_path.write_text(
+                "\n".join(str(path) for path in generated_paths),
+                encoding="utf-8",
+            )
 
         print(f"Generated {len(generated_paths)} files.")
 
@@ -133,44 +124,95 @@ def main() -> None:
         description="Automated Play Integrity profile extraction and release tool.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose debug logging")
+    parser.add_argument(
+        "-v", "--verbose", action="store_true", help="Enable verbose debug logging"
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     p_check = subparsers.add_parser(
         "check",
         help="Check upstream repositories for new releases",
-        description="Poll upstream repositories and report pending releases based on local tag state.",
+        description=(
+            "Poll upstream repositories and report pending releases based on local tag state."
+        ),
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p_check.add_argument("--token", default=None, help="GitHub token (defaults to GITHUB_TOKEN environment variable)")
-    p_check.add_argument("--state-dir", default="state", help="Directory storing upstream release tag state files")
+    p_check.add_argument(
+        "--token",
+        default=None,
+        help="GitHub token (defaults to GITHUB_TOKEN environment variable)",
+    )
+    p_check.add_argument(
+        "--state-dir",
+        default="state",
+        help="Directory storing upstream release tag state files",
+    )
     p_check.set_defaults(func=handle_check)
 
     p_build = subparsers.add_parser(
         "build",
         help="Extract and build PIF JSON profiles",
-        description="Extract and validate Play Integrity profiles from a local .prop file or batch asset URLs.",
+        description=(
+            "Extract and validate Play Integrity profiles from a local .prop file "
+            "or batch asset URLs."
+        ),
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p_build.add_argument("--channel", choices=["stable", "beta"], default="stable", help="Select the stable or beta input channel")
-    p_build.add_argument("--format", choices=["extended", "legacy"], default="extended", help="Target PIF JSON schema format")
-    p_build.add_argument("--output-dir", default=".", help="Directory to save generated JSON profiles")
+    p_build.add_argument(
+        "--channel",
+        choices=["stable", "beta"],
+        default="stable",
+        help="Select the stable or beta input channel",
+    )
+    p_build.add_argument(
+        "--format",
+        choices=["extended", "legacy"],
+        default="extended",
+        help="Target PIF JSON schema format",
+    )
+    p_build.add_argument(
+        "--output-dir", default=".", help="Directory to save generated JSON profiles"
+    )
     input_group = p_build.add_mutually_exclusive_group(required=True)
-    input_group.add_argument("--file", help="Path to a single input property dump file (e.g. system.prop)")
-    input_group.add_argument("--url", help="Direct URL to an upstream property ZIP archive")
-    input_group.add_argument("--assets-json", help="JSON array of asset descriptors containing 'name' and 'url'")
-    p_build.add_argument("--manifest", default="generated_files.txt", help="Path to output manifest listing generated file paths")
+    input_group.add_argument(
+        "--file", help="Path to a single input property dump file (e.g. system.prop)"
+    )
+    input_group.add_argument(
+        "--url", help="Direct URL to an upstream property ZIP archive"
+    )
+    input_group.add_argument(
+        "--assets-json",
+        help="JSON array of asset descriptors containing 'name' and 'url'",
+    )
+    p_build.add_argument(
+        "--manifest",
+        default="generated_files.txt",
+        help="Path to output manifest listing generated file paths",
+    )
     p_build.set_defaults(func=handle_build)
 
     p_pub = subparsers.add_parser(
         "publish",
         help="Publish generated profiles to a GitHub release",
-        description="Upload generated profiles listed in a manifest file to GitHub Releases on the target repository.",
+        description=(
+            "Upload generated profiles listed in a manifest file to GitHub Releases "
+            "on the target repository."
+        ),
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p_pub.add_argument("--token", default=None, help="GitHub token (defaults to GITHUB_TOKEN environment variable)")
-    p_pub.add_argument("--repo", required=True, help="Target GitHub repository in owner/repo format")
-    p_pub.add_argument("--manifest", default="generated_files.txt", help="Manifest file containing paths of files to upload")
+    p_pub.add_argument(
+        "--token",
+        default=None,
+        help="GitHub token (defaults to GITHUB_TOKEN environment variable)",
+    )
+    p_pub.add_argument(
+        "--repo", required=True, help="Target GitHub repository in owner/repo format"
+    )
+    p_pub.add_argument(
+        "--manifest",
+        default="generated_files.txt",
+        help="Manifest file containing paths of files to upload",
+    )
     p_pub.set_defaults(func=handle_publish)
 
     p_index = subparsers.add_parser(
@@ -179,10 +221,24 @@ def main() -> None:
         description="Write direct URLs, checksums, and device metadata for a GitHub release.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p_index.add_argument("--token", default=None, help="GitHub token (defaults to GITHUB_TOKEN environment variable)")
-    p_index.add_argument("--repo", required=True, help="Target GitHub repository in owner/repo format")
-    p_index.add_argument("--release-tag", default=None, help="Specific release tag (defaults to the latest release)")
-    p_index.add_argument("--output", default="releases/latest.json", help="Path for the generated release index")
+    p_index.add_argument(
+        "--token",
+        default=None,
+        help="GitHub token (defaults to GITHUB_TOKEN environment variable)",
+    )
+    p_index.add_argument(
+        "--repo", required=True, help="Target GitHub repository in owner/repo format"
+    )
+    p_index.add_argument(
+        "--release-tag",
+        default=None,
+        help="Specific release tag (defaults to the latest release)",
+    )
+    p_index.add_argument(
+        "--output",
+        default="releases/latest.json",
+        help="Path for the generated release index",
+    )
     p_index.set_defaults(func=handle_index)
 
     args = parser.parse_args()
