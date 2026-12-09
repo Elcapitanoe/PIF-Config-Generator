@@ -1,11 +1,18 @@
-import unittest
 import hashlib
-from datetime import datetime, timezone
+import unittest
+from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+from pif_generator.models import (
+    ChannelReleaseIndex,
+    GeneratorMetadata,
+    ReleaseIndex,
+    ReleaseIndexFile,
+    ReleaseMetadata,
+)
 from pif_generator.release import MonitoredRepo, ReleaseManager
 
 
@@ -32,16 +39,18 @@ class TestReleaseManager(unittest.TestCase):
         manager.client = MagicMock()
         manager.client.get_repo.side_effect = RuntimeError("GitHub unavailable")
 
-        with TemporaryDirectory() as tmp_dir:
-            with self.assertRaisesRegex(RuntimeError, "GitHub unavailable"):
-                manager.check_upstream_updates(
-                    repos=[MonitoredRepo(owner="owner", name="repo", channel="stable")],
-                    state_dir=Path(tmp_dir),
-                )
+        with (
+            TemporaryDirectory() as tmp_dir,
+            self.assertRaisesRegex(RuntimeError, "GitHub unavailable"),
+        ):
+            manager.check_upstream_updates(
+                repos=[MonitoredRepo(owner="owner", name="repo", channel="stable")],
+                state_dir=Path(tmp_dir),
+            )
 
     @patch("pif_generator.release.datetime")
     def test_publish_uses_tag_as_title(self, mock_datetime):
-        mock_datetime.now.return_value = datetime(2026, 10, 23, tzinfo=timezone.utc)
+        mock_datetime.now.return_value = datetime(2026, 10, 23, tzinfo=UTC)
         manager = ReleaseManager(token="token")
         manager.client = MagicMock()
         repo = manager.client.get_repo.return_value
@@ -58,23 +67,28 @@ class TestReleaseManager(unittest.TestCase):
         self.assertEqual(create_call["name"], "v26.1023")
         self.assertIn("`v26.1023`", create_call["message"])
 
-    @patch("pif_generator.release.requests.get")
+    @patch("pif_generator.release.requests.Session.get")
     def test_build_release_index_contains_all_assets_and_device_metadata(self, mock_get):
         manager = ReleaseManager(token="token")
         manager.client = MagicMock()
 
-        komodo_content = b'{"DEVICE":"komodo","MODEL":"Pixel 9 Pro","MANUFACTURER":"Google"}'
+        komodo_content = (
+            b'{"DEVICE":"komodo","MODEL":"Pixel 9 Pro","MANUFACTURER":"Google"}'
+        )
         tokay_content = b'{"DEVICE":"tokay","MODEL":"Pixel 8","MANUFACTURER":"Google"}'
+        stable_url = "https://example.test/v26.1011/Akita_CP3A.261005.005.json"
+        beta_url = "https://example.test/v26.1023/Tokay_beta_DP11.261002.005.json"
+
         stable_asset = SimpleNamespace(
             name="Akita_CP3A.261005.005.json",
-            browser_download_url="https://example.test/v26.1011/Akita_CP3A.261005.005.json",
+            browser_download_url=stable_url,
             digest="sha256:" + hashlib.sha256(komodo_content).hexdigest(),
             size=len(komodo_content),
             content_type="application/json",
         )
         beta_asset = SimpleNamespace(
             name="Tokay_beta_DP11.261002.005.json",
-            browser_download_url="https://example.test/v26.1023/Tokay_beta_DP11.261002.005.json",
+            browser_download_url=beta_url,
             digest=None,
             size=len(tokay_content),
             content_type="application/json",
@@ -83,7 +97,7 @@ class TestReleaseManager(unittest.TestCase):
             tag_name="v2026.10.11",
             title="PIF Profiles · 2026.10.11",
             html_url="https://github.com/owner/repo/releases/tag/v2026.10.11",
-            published_at=datetime(2026, 10, 11, tzinfo=timezone.utc),
+            published_at=datetime(2026, 10, 11, tzinfo=UTC),
             prerelease=False,
             draft=False,
             get_assets=MagicMock(return_value=[stable_asset]),
@@ -92,16 +106,37 @@ class TestReleaseManager(unittest.TestCase):
             tag_name="v26.1023",
             title="PIF Profiles · 2026.10.23",
             html_url="https://github.com/owner/repo/releases/tag/v26.1023",
-            published_at=datetime(2026, 10, 23, tzinfo=timezone.utc),
+            published_at=datetime(2026, 10, 23, tzinfo=UTC),
             prerelease=False,
             draft=False,
             get_assets=MagicMock(return_value=[beta_asset]),
         )
-        manager.client.get_repo.return_value.get_releases.return_value = [beta_release, stable_release]
-        mock_get.side_effect = [
-            SimpleNamespace(content=tokay_content, raise_for_status=MagicMock()),
-            SimpleNamespace(content=komodo_content, raise_for_status=MagicMock()),
+        older_release = SimpleNamespace(
+            tag_name="v26.1001",
+            title="PIF Profiles · 2026.10.01",
+            html_url="https://github.com/owner/repo/releases/tag/v26.1001",
+            published_at=datetime(2026, 10, 1, tzinfo=UTC),
+            prerelease=False,
+            draft=False,
+            get_assets=MagicMock(
+                side_effect=AssertionError("Older releases should not be queried")
+            ),
+        )
+        manager.client.get_repo.return_value.get_releases.return_value = [
+            beta_release,
+            stable_release,
+            older_release,
         ]
+
+        responses = {
+            stable_url: SimpleNamespace(
+                content=komodo_content, raise_for_status=MagicMock()
+            ),
+            beta_url: SimpleNamespace(
+                content=tokay_content, raise_for_status=MagicMock()
+            ),
+        }
+        mock_get.side_effect = lambda url, **_kwargs: responses[url]
 
         index = manager.build_release_index(
             target_repo="owner/repo",
@@ -115,16 +150,9 @@ class TestReleaseManager(unittest.TestCase):
         self.assertEqual(index.channels["stable"].files[0].channel, "stable")
         self.assertEqual(index.channels["beta"].files[0].device_name, "Pixel 8")
         self.assertEqual(index.channels["beta"].files[0].channel, "beta")
+        older_release.get_assets.assert_not_called()
 
     def test_write_release_index_is_idempotent(self):
-        from pif_generator.models import (
-            ChannelReleaseIndex,
-            GeneratorMetadata,
-            ReleaseIndex,
-            ReleaseIndexFile,
-            ReleaseMetadata,
-        )
-
         index = ReleaseIndex(
             generator=GeneratorMetadata(
                 name="PIF Config Generator",
