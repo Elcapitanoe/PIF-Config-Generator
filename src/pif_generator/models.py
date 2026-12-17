@@ -28,6 +28,7 @@ class OutputFormat(StrEnum):
 class ChannelType(StrEnum):
     STABLE = "stable"
     BETA = "beta"
+    CANARY = "canary"
 
 
 class GeneratorMetadata(BaseModel):

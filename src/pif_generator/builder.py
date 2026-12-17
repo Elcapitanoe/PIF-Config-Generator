@@ -240,8 +240,14 @@ class Extractor:
         url: str,
         timeout: int = 120,
         session: requests.Session | None = None,
+        token: str | None = None,
     ) -> str:
+        headers: dict[str, str] = {}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+            headers["Accept"] = "application/octet-stream"
+
         client = session or requests
-        response = client.get(url, timeout=timeout)
+        response = client.get(url, headers=headers or None, timeout=timeout)
         response.raise_for_status()
         return cls.from_zip_bytes(response.content)

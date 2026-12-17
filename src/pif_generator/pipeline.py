@@ -14,11 +14,28 @@ from .models import ChannelType, ExtendedPIFProfile, LegacyPIFProfile, OutputFor
 logger = logging.getLogger(__name__)
 
 _TOKEN_SPLIT_RE = re.compile(r"[_\-.]+")
+_BETA_TOKEN_RE = re.compile(r"(?i)(^|[_\-.])beta(?=[_\-.]|$)")
 
 
 def channel_from_filename(filename: str) -> str:
     tokens = _TOKEN_SPLIT_RE.split(Path(filename).stem.lower())
-    return "beta" if "beta" in tokens else "stable"
+    if "canary" in tokens:
+        return "canary"
+    if "beta" in tokens:
+        return "beta"
+    return "stable"
+
+
+def normalize_channel_filename(base_name: str, channel: ChannelType) -> str:
+    if channel == ChannelType.BETA and channel_from_filename(base_name) != "beta":
+        return f"{base_name}_beta"
+    if channel == ChannelType.CANARY:
+        if channel_from_filename(base_name) == "canary":
+            return base_name
+        if _BETA_TOKEN_RE.search(base_name):
+            return _BETA_TOKEN_RE.sub(r"\1canary", base_name)
+        return f"{base_name}_canary"
+    return base_name
 
 
 class PIFPipeline:
@@ -27,10 +44,12 @@ class PIFPipeline:
         channel: ChannelType = ChannelType.STABLE,
         format_type: OutputFormat = OutputFormat.EXTENDED,
         output_dir: Path = Path("."),
+        token: str | None = None,
     ):
         self.channel = channel
         self.format_type = format_type
         self.output_dir = Path(output_dir)
+        self.token = token
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
     def process_prop_content(
@@ -47,16 +66,14 @@ class PIFPipeline:
         url: str,
         session: requests.Session | None = None,
     ) -> Path:
-        base_name = Path(asset_name).stem
-        if self.channel == ChannelType.BETA and channel_from_filename(base_name) != "beta":
-            base_name = f"{base_name}_beta"
+        base_name = normalize_channel_filename(Path(asset_name).stem, self.channel)
         dest_path = self.output_dir / f"{base_name}.json"
 
         logger.info("Fetching and extracting system.prop from %s", url)
         prop_content = (
-            Extractor.from_url(url, session=session)
+            Extractor.from_url(url, session=session, token=self.token)
             if session is not None
-            else Extractor.from_url(url)
+            else Extractor.from_url(url, token=self.token)
         )
         profile = self.process_prop_content(prop_content)
 

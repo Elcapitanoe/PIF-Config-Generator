@@ -62,6 +62,7 @@ jobs:
         id: check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CANARY_REPO_TOKEN: ${{ secrets.CANARY_REPO_TOKEN }}
         run: |
           pif-gen check --state-dir state
 
@@ -90,6 +91,8 @@ jobs:
           pip install -e .
 
       - name: Generate JSON profiles
+        env:
+          CANARY_REPO_TOKEN: ${{ secrets.CANARY_REPO_TOKEN }}
         run: |
           pif-gen build \
             --channel "${{ matrix.release.channel }}" \
@@ -160,7 +163,8 @@ jobs:
         run: |
           pif-gen publish \
             --repo "${{ github.repository }}" \
-            --manifest final_output/manifest.txt
+            --manifest final_output/manifest.txt \
+            --state-dir state
 
       - name: Update tracker state in git
         run: |

@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from pydantic import ValidationError
 
-from pif_generator.builder import ProfileBuilder, PropParser
+from pif_generator.builder import Extractor, ProfileBuilder, PropParser
 from pif_generator.cli import parse_assets_json
 from pif_generator.models import ChannelType, ExtendedPIFProfile, LegacyPIFProfile
 from pif_generator.pipeline import PIFPipeline
@@ -124,6 +124,27 @@ class TestPIFBuilder(unittest.TestCase):
             )
             self.assertEqual(untagged_beta.name, "komodo_beta.json")
 
+            canary = PIFPipeline(
+                channel=ChannelType.CANARY,
+                output_dir=Path(tmp_dir),
+                token="secret-canary-token",
+            )
+            canary_path = canary.process_zip_url(
+                "komodo_canary_DP11.261016.003.zip", "https://api.github.com/asset/1"
+            )
+            self.assertEqual(canary_path.name, "komodo_canary_DP11.261016.003.json")
+            untagged_canary = canary.process_zip_url(
+                "komodo.zip", "https://api.github.com/asset/2"
+            )
+            self.assertEqual(untagged_canary.name, "komodo_canary.json")
+            retagged_canary = canary.process_zip_url(
+                "Akita_beta_ZP11.261016.008.zip", "https://api.github.com/asset/3"
+            )
+            self.assertEqual(retagged_canary.name, "Akita_canary_ZP11.261016.008.json")
+            self.assertEqual(
+                _from_url.call_args.kwargs.get("token"), "secret-canary-token"
+            )
+
     @patch("pif_generator.pipeline.Extractor.from_url", return_value=SAMPLE_PROP)
     def test_process_zip_batch_preserves_order(self, _from_url):
         assets = [
@@ -142,6 +163,25 @@ class TestPIFBuilder(unittest.TestCase):
             for path in paths:
                 self.assertTrue(path.is_file())
 
+
+
+    @patch("pif_generator.builder.Extractor.from_zip_bytes", return_value=SAMPLE_PROP)
+    @patch("pif_generator.builder.requests.get")
+    def test_extractor_from_url_adds_auth_headers_for_token(
+        self, mock_get, _from_zip_bytes
+    ):
+        mock_get.return_value.content = b"zip"
+        Extractor.from_url("https://api.github.com/repos/o/r/releases/assets/1", token="tok123")
+        self.assertEqual(
+            mock_get.call_args.kwargs["headers"],
+            {
+                "Authorization": "Bearer tok123",
+                "Accept": "application/octet-stream",
+            },
+        )
+
+        Extractor.from_url("https://example.test/public.zip")
+        self.assertIsNone(mock_get.call_args.kwargs["headers"])
 
 if __name__ == "__main__":
     unittest.main()

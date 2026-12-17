@@ -20,7 +20,7 @@ def setup_logging(verbose: bool = False) -> None:
 
 
 def handle_check(args: argparse.Namespace) -> None:
-    manager = ReleaseManager(token=args.token)
+    manager = ReleaseManager(token=args.token, private_token=args.private_token)
     results = manager.check_upstream_updates(state_dir=Path(args.state_dir))
 
     has_updates = len(results) > 0
@@ -35,10 +35,14 @@ def handle_check(args: argparse.Namespace) -> None:
 
 
 def handle_build(args: argparse.Namespace) -> None:
+    token = args.token or (
+        os.getenv("CANARY_REPO_TOKEN") if args.channel == "canary" else None
+    )
     pipeline = PIFPipeline(
         channel=ChannelType(args.channel),
         format_type=OutputFormat(args.format),
         output_dir=Path(args.output_dir),
+        token=token,
     )
 
     if args.file:
@@ -101,6 +105,7 @@ def handle_publish(args: argparse.Namespace) -> None:
     manager.publish_release(
         target_repo=args.repo,
         files=files,
+        state_dir=Path(args.state_dir) if args.state_dir else None,
     )
 
 
@@ -143,6 +148,11 @@ def main() -> None:
         help="GitHub token (defaults to GITHUB_TOKEN environment variable)",
     )
     p_check.add_argument(
+        "--private-token",
+        default=None,
+        help="GitHub token for private upstream repos (defaults to CANARY_REPO_TOKEN environment variable)",
+    )
+    p_check.add_argument(
         "--state-dir",
         default="state",
         help="Directory storing upstream release tag state files",
@@ -160,9 +170,17 @@ def main() -> None:
     )
     p_build.add_argument(
         "--channel",
-        choices=["stable", "beta"],
+        choices=["stable", "beta", "canary"],
         default="stable",
-        help="Select the stable or beta input channel",
+        help="Select the stable, beta, or canary input channel",
+    )
+    p_build.add_argument(
+        "--token",
+        default=None,
+        help=(
+            "GitHub token for private release asset downloads "
+            "(defaults to CANARY_REPO_TOKEN for the canary channel)"
+        ),
     )
     p_build.add_argument(
         "--format",
@@ -212,6 +230,11 @@ def main() -> None:
         "--manifest",
         default="generated_files.txt",
         help="Manifest file containing paths of files to upload",
+    )
+    p_pub.add_argument(
+        "--state-dir",
+        default="state",
+        help="Directory containing last_<channel>_tag.txt files for release notes",
     )
     p_pub.set_defaults(func=handle_publish)
 

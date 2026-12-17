@@ -30,22 +30,40 @@ logger = logging.getLogger(__name__)
 class MonitoredRepo:
     owner: str
     name: str
-    channel: Literal["stable", "beta"]
+    channel: Literal["stable", "beta", "canary"]
+    is_private: bool = False
 
 
 DEFAULT_TARGETS = [
     MonitoredRepo(owner="Pixel-Props", name="build.prop", channel="stable"),
     MonitoredRepo(owner="Elcapitanoe", name="Build-Prop-BETA", channel="beta"),
+    MonitoredRepo(
+        owner="Elcapitanoe",
+        name="Build-Prop-CANARY",
+        channel="canary",
+        is_private=True,
+    ),
 ]
 
 
 class ReleaseManager:
-    def __init__(self, token: str | None = None):
+    def __init__(
+        self,
+        token: str | None = None,
+        private_token: str | None = None,
+    ):
         self.token = token or os.getenv("GITHUB_TOKEN")
         if self.token:
             self.client = Github(auth=Auth.Token(self.token))
         else:
             self.client = Github()
+
+        self.private_token = private_token or os.getenv("CANARY_REPO_TOKEN")
+        self.private_client = (
+            Github(auth=Auth.Token(self.private_token))
+            if self.private_token
+            else None
+        )
 
     def check_upstream_updates(
         self,
@@ -67,7 +85,15 @@ class ReleaseManager:
                 else ""
             )
 
-            repo = self.client.get_repo(full_repo_name)
+            if target.is_private and self.private_client is None:
+                logger.warning(
+                    "CANARY_REPO_TOKEN is not set; skipping private repository %s",
+                    full_repo_name,
+                )
+                continue
+
+            client = self.private_client if target.is_private else self.client
+            repo = client.get_repo(full_repo_name)
             try:
                 latest = repo.get_latest_release()
             except GithubException as exc:
@@ -82,7 +108,10 @@ class ReleaseManager:
                 continue
 
             zip_assets = [
-                {"name": asset.name, "url": asset.browser_download_url}
+                {
+                    "name": asset.name,
+                    "url": asset.url if target.is_private else asset.browser_download_url,
+                }
                 for asset in latest.get_assets()
                 if asset.name.endswith(".zip")
             ]
@@ -112,6 +141,7 @@ class ReleaseManager:
         self,
         target_repo: str,
         files: list[Path],
+        state_dir: Path | None = None,
     ) -> None:
         if not self.token:
             raise ValueError("GitHub access token is required to publish releases.")
@@ -136,12 +166,11 @@ class ReleaseManager:
         release_tag = f"v{now:%y.%m%d}"
         title = release_tag
 
-        body = (
-            f"### Unified Release\n"
-            f"- Release Tag: `{release_tag}`\n"
-            f"- Release Date: {date_str} UTC\n"
-            f"- Artifacts: {len(paths)} JSON profile(s)\n\n"
-            f"Automated build from newly detected upstream releases."
+        body = self.build_release_body(
+            release_tag=release_tag,
+            date_str=date_str,
+            paths=paths,
+            state_dir=state_dir,
         )
 
         try:
@@ -187,6 +216,113 @@ class ReleaseManager:
             len(paths),
         )
 
+
+    @staticmethod
+    def _load_channel_tags(state_dir: Path | None) -> dict[str, str]:
+        if state_dir is None:
+            return {}
+        base = Path(state_dir)
+        tags: dict[str, str] = {}
+        for channel in ("stable", "beta", "canary"):
+            tag_file = base / f"last_{channel}_tag.txt"
+            if tag_file.is_file():
+                value = tag_file.read_text(encoding="utf-8").strip()
+                if value:
+                    tags[channel] = value
+        return tags
+
+    @classmethod
+    def build_release_body(
+        cls,
+        release_tag: str,
+        date_str: str,
+        paths: list[Path],
+        state_dir: Path | None = None,
+    ) -> str:
+        channel_order = ("stable", "beta", "canary")
+        channel_tags = cls._load_channel_tags(state_dir)
+        grouped: dict[str, list[dict[str, str]]] = {ch: [] for ch in channel_order}
+
+        for path in sorted(paths, key=lambda item: item.name.lower()):
+            channel = channel_from_filename(path.name)
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    data = {}
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                data = {}
+
+            grouped.setdefault(channel, []).append({
+                "filename": path.name,
+                "device": str(data.get("MODEL") or "—"),
+                "codename": str(data.get("DEVICE") or "—"),
+                "android": str(data.get("RELEASE") or "—"),
+                "build_id": str(data.get("ID") or "—"),
+                "security_patch": str(data.get("SECURITY_PATCH") or "—"),
+            })
+
+        active_channels = [ch for ch in channel_order if grouped.get(ch)]
+        channels_line = ", ".join(
+            f"`{ch}` ({len(grouped[ch])})" for ch in active_channels
+        )
+
+        lines = [
+            f"## Unified Release `{release_tag}`",
+            "",
+            f"- **Release Date:** {date_str} UTC",
+            f"- **Total Artifacts:** {len(paths)} JSON profile(s)",
+            f"- **Channels Included:** {channels_line or '—'}",
+            "",
+            "### Channel Summary",
+            "",
+            "| Channel | Upstream Tag | Profiles | Security Patch |",
+            "| --- | --- | :---: | --- |",
+        ]
+
+        for ch in active_channels:
+            entries = grouped[ch]
+            tag = channel_tags.get(ch)
+            tag_cell = f"`{tag}`" if tag else "—"
+            patches = sorted({
+                entry["security_patch"]
+                for entry in entries
+                if entry["security_patch"] != "—"
+            })
+            patch_cell = ", ".join(f"`{patch}`" for patch in patches) if patches else "—"
+            lines.append(f"| `{ch}` | {tag_cell} | {len(entries)} | {patch_cell} |")
+
+        for ch in active_channels:
+            entries = grouped[ch]
+            lines.extend([
+                "",
+                f"### {ch.capitalize()}",
+                "",
+                "| Device | Codename | Android | Build ID | Security Patch | File |",
+                "| --- | --- | :---: | --- | :---: | --- |",
+            ])
+            for entry in entries:
+                codename_cell = (
+                    f"`{entry['codename']}`" if entry["codename"] != "—" else "—"
+                )
+                build_cell = (
+                    f"`{entry['build_id']}`" if entry["build_id"] != "—" else "—"
+                )
+                patch_cell = (
+                    f"`{entry['security_patch']}`"
+                    if entry["security_patch"] != "—"
+                    else "—"
+                )
+                lines.append(
+                    f"| {entry['device']} | {codename_cell} | {entry['android']} "
+                    f"| {build_cell} | {patch_cell} | `{entry['filename']}` |"
+                )
+
+        lines.extend([
+            "",
+            "> Automated build generated from newly detected upstream releases.",
+        ])
+        return "\n".join(lines)
+
     def build_release_index(
         self,
         target_repo: str,
@@ -205,7 +341,7 @@ class ReleaseManager:
         )
         if not selected:
             raise ValueError(
-                "No published JSON profile assets were found for stable or beta channels."
+                "No published JSON profile assets were found for stable, beta, or canary channels."
             )
 
         total_assets = sum(len(assets) for _, assets in selected.values())
@@ -263,7 +399,7 @@ class ReleaseManager:
             if getattr(release, "draft", False):
                 continue
 
-            assets_by_channel: dict[str, list[Any]] = {"stable": [], "beta": []}
+            assets_by_channel: dict[str, list[Any]] = {"stable": [], "beta": [], "canary": []}
             for asset in release.get_assets():
                 if not asset.name.lower().endswith(".json"):
                     continue
@@ -283,7 +419,7 @@ class ReleaseManager:
                         sorted(assets, key=lambda asset: asset.name),
                     )
 
-            if stop_when_complete and len(selected) == 2:
+            if stop_when_complete and len(selected) == len(assets_by_channel):
                 break
 
         return {channel: (value[1], value[2]) for channel, value in selected.items()}
