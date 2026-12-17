@@ -259,6 +259,270 @@
         }
       ]
     },
+    "canary": {
+      "release": {
+        "tag": "v26.1217",
+        "name": "v26.1217",
+        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1217",
+        "published_at": "2026-12-17T05:43:20Z",
+        "prerelease": false
+      },
+      "files": [
+        {
+          "filename": "Akita_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Akita_canary_ZP11.261016.008.json",
+          "sha256": "fc6f58e862a4b15dcb3ea0a5e22af2352bf5965920d159807fcd8e53cca3af09",
+          "size_bytes": 558,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "akita",
+          "device_name": "Pixel 8a",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Blazer_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Blazer_canary_ZP11.261016.008.json",
+          "sha256": "5fb9ae59d2425e55fffa285efd991770eb1e429f8f0bf0a09ad77d7e06806f6e",
+          "size_bytes": 566,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "blazer",
+          "device_name": "Pixel 10 Pro",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Bluejay_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Bluejay_canary_ZP11.261016.008.json",
+          "sha256": "38e5fcee12eb066e04ffe3e39e28d32a7fe5c805f1015656ed1e9e8df8b19e9c",
+          "size_bytes": 566,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "bluejay",
+          "device_name": "Pixel 6a",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Caiman_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Caiman_canary_ZP11.261016.008.json",
+          "sha256": "53fbecae2728306d2ddb5bdeb71a6eb90949b16ea1b876edd6af80697740828b",
+          "size_bytes": 565,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "caiman",
+          "device_name": "Pixel 9 Pro",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Cheetah_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Cheetah_canary_ZP11.261016.008.json",
+          "sha256": "2ad4580230c824e5e29e645c77aab58c779705b0bf3e09f0e2215553beb1eed3",
+          "size_bytes": 569,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "cheetah",
+          "device_name": "Pixel 7 Pro",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Comet_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Comet_canary_ZP11.261016.008.json",
+          "sha256": "b43c72d2284aa4b07ecb7741debd6228a500d89d94e4edc9f57093f267a22669",
+          "size_bytes": 566,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "comet",
+          "device_name": "Pixel 9 Pro Fold",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Cubs_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Cubs_canary_ZP11.261016.008.json",
+          "sha256": "d0fba175091297c890363fdc179b05b9613aa3af553dff1ec6c55bb214c4690b",
+          "size_bytes": 554,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "cubs",
+          "device_name": "Pixel 11",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Felix_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Felix_canary_ZP11.261016.008.json",
+          "sha256": "614ef4f8cb4975f653dfb564d7d1a9ac8906e5bd95de6e1441f993320c97c476",
+          "size_bytes": 560,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "felix",
+          "device_name": "Pixel Fold",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Frankel_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Frankel_canary_ZP11.261016.008.json",
+          "sha256": "2b14fbe0a85ce9ed504d0f85a9693199d23bc967d74604e8f8b0b42c0206156e",
+          "size_bytes": 566,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "frankel",
+          "device_name": "Pixel 10",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Grizzly_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Grizzly_canary_ZP11.261016.008.json",
+          "sha256": "8a8902e5350d378e6e4ee9ae09b19764885807350c443a713d3de192c81325c0",
+          "size_bytes": 570,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "grizzly",
+          "device_name": "Pixel 11 Pro",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Husky_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Husky_canary_ZP11.261016.008.json",
+          "sha256": "e26084278dc29f2946834ac626723389051b2a3f0cf89aa3ff52109a7838bb9a",
+          "size_bytes": 561,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "husky",
+          "device_name": "Pixel 8 Pro",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Kodiak_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Kodiak_canary_ZP11.261016.008.json",
+          "sha256": "7faa5ef302014e89cfc6edfdf1244e4a9d7c736a263d799f8606b48bc08e5a15",
+          "size_bytes": 569,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "kodiak",
+          "device_name": "Pixel 11 Pro XL",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Komodo_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Komodo_canary_ZP11.261016.008.json",
+          "sha256": "6c295fd768558c07bc210fa85d76bb475c15d73cf5428eec067bf1bd57784f08",
+          "size_bytes": 568,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "komodo",
+          "device_name": "Pixel 9 Pro XL",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Lynx_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Lynx_canary_ZP11.261016.008.json",
+          "sha256": "8149a57791fb82fa4d0d9c4c77229b1cc45f92369ce7607acd3df1f251acea07",
+          "size_bytes": 554,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "lynx",
+          "device_name": "Pixel 7a",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Mustang_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Mustang_canary_ZP11.261016.008.json",
+          "sha256": "deefc0a6564da48150ba1e2811b7dcd7f76caf4f7c0d80c91a6dc43ec61e59ad",
+          "size_bytes": 573,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "mustang",
+          "device_name": "Pixel 10 Pro XL",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Panther_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Panther_canary_ZP11.261016.008.json",
+          "sha256": "52f03f59c01b438e6456f8c923c67b5a7cc34838e73b5001e94acac500e236de",
+          "size_bytes": 565,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "panther",
+          "device_name": "Pixel 7",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Rango_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Rango_canary_ZP11.261016.008.json",
+          "sha256": "68dc5efd490c1da093c7884f0d9fee72d3de4dfc76968ac540c76efee57f09ae",
+          "size_bytes": 567,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "rango",
+          "device_name": "Pixel 10 Pro Fold",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Shiba_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Shiba_canary_ZP11.261016.008.json",
+          "sha256": "9c62665c93611f012471cbe03de08b3d59a7fed137970f0b89495de2f208085a",
+          "size_bytes": 557,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "shiba",
+          "device_name": "Pixel 8",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Stallion_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Stallion_canary_ZP11.261016.008.json",
+          "sha256": "7ecf9e4cb1435b93c7cd3051a40f70c7af7af8b07467be945440dc3bc381f7bf",
+          "size_bytes": 571,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "stallion",
+          "device_name": "Pixel 10a",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Tangorpro_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Tangorpro_canary_ZP11.261016.008.json",
+          "sha256": "b8f0274647e24aa93f15ba23925804e0733a552d24ecf8379bdd5fc891b0520a",
+          "size_bytes": 578,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "tangorpro",
+          "device_name": "Pixel Tablet",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Tegu_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Tegu_canary_ZP11.261016.008.json",
+          "sha256": "cdafe85f3ecb25045667153361854d1c72a1fda3515692e5945098bdc4254165",
+          "size_bytes": 554,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "tegu",
+          "device_name": "Pixel 9a",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Tokay_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Tokay_canary_ZP11.261016.008.json",
+          "sha256": "49bd41f0f1ee671914ad22dd69dedc4faea944a87c9f8239b51fcd2ef1cf73ec",
+          "size_bytes": 557,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "tokay",
+          "device_name": "Pixel 9",
+          "manufacturer": "Google"
+        },
+        {
+          "filename": "Yogi_canary_ZP11.261016.008.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Yogi_canary_ZP11.261016.008.json",
+          "sha256": "2f6c2f91083977d62b2ab27c8e5c079fd2257faad76568a1efd6a7afca1d9a0c",
+          "size_bytes": 563,
+          "content_type": "application/json",
+          "channel": "canary",
+          "codename": "yogi",
+          "device_name": "Pixel 11 Pro Fold",
+          "manufacturer": "Google"
+        }
+      ]
+    },
     "stable": {
       "release": {
         "tag": "v26.1206",
