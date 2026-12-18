@@ -261,17 +261,17 @@
     },
     "canary": {
       "release": {
-        "tag": "v26.1217",
-        "name": "v26.1217",
-        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1217",
-        "published_at": "2026-12-17T05:43:20Z",
+        "tag": "v26.1218",
+        "name": "v26.1218",
+        "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/tag/v26.1218",
+        "published_at": "2026-12-18T01:05:43Z",
         "prerelease": false
       },
       "files": [
         {
-          "filename": "Akita_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Akita_canary_ZP11.261016.008.json",
-          "sha256": "fc6f58e862a4b15dcb3ea0a5e22af2352bf5965920d159807fcd8e53cca3af09",
+          "filename": "Akita_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Akita_canary_ZP11.261120.006.json",
+          "sha256": "109abd4fbff8535583543ce5ad76c94123c0164392a34aac728964362c8d03b2",
           "size_bytes": 558,
           "content_type": "application/json",
           "channel": "canary",
@@ -280,9 +280,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Blazer_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Blazer_canary_ZP11.261016.008.json",
-          "sha256": "5fb9ae59d2425e55fffa285efd991770eb1e429f8f0bf0a09ad77d7e06806f6e",
+          "filename": "Blazer_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Blazer_canary_ZP11.261120.006.json",
+          "sha256": "55abf527fffff913b3f3be10f75a413944e9b509cad8221ff2d42af3301394d0",
           "size_bytes": 566,
           "content_type": "application/json",
           "channel": "canary",
@@ -291,9 +291,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Bluejay_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Bluejay_canary_ZP11.261016.008.json",
-          "sha256": "38e5fcee12eb066e04ffe3e39e28d32a7fe5c805f1015656ed1e9e8df8b19e9c",
+          "filename": "Bluejay_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Bluejay_canary_ZP11.261120.006.json",
+          "sha256": "222018cc28ac24293ea7c7fb93734056c9251ede4eb615604ab66a7bbbd003f7",
           "size_bytes": 566,
           "content_type": "application/json",
           "channel": "canary",
@@ -302,9 +302,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Caiman_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Caiman_canary_ZP11.261016.008.json",
-          "sha256": "53fbecae2728306d2ddb5bdeb71a6eb90949b16ea1b876edd6af80697740828b",
+          "filename": "Caiman_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Caiman_canary_ZP11.261120.006.json",
+          "sha256": "83024882c2ef4e710703cec9d13a3b738789d18117de326e2fae74dda997ba7f",
           "size_bytes": 565,
           "content_type": "application/json",
           "channel": "canary",
@@ -313,9 +313,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Cheetah_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Cheetah_canary_ZP11.261016.008.json",
-          "sha256": "2ad4580230c824e5e29e645c77aab58c779705b0bf3e09f0e2215553beb1eed3",
+          "filename": "Cheetah_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Cheetah_canary_ZP11.261120.006.json",
+          "sha256": "c5b89d1431c49f98692ecffb3f77b9185ae4323609508980e9d9f71d2bb061eb",
           "size_bytes": 569,
           "content_type": "application/json",
           "channel": "canary",
@@ -324,9 +324,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Comet_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Comet_canary_ZP11.261016.008.json",
-          "sha256": "b43c72d2284aa4b07ecb7741debd6228a500d89d94e4edc9f57093f267a22669",
+          "filename": "Comet_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Comet_canary_ZP11.261120.006.json",
+          "sha256": "e3df4f3925c42393fee3b3802ba41011999bf2e8d40a998cc33d15fec5850e3f",
           "size_bytes": 566,
           "content_type": "application/json",
           "channel": "canary",
@@ -335,9 +335,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Cubs_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Cubs_canary_ZP11.261016.008.json",
-          "sha256": "d0fba175091297c890363fdc179b05b9613aa3af553dff1ec6c55bb214c4690b",
+          "filename": "Cubs_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Cubs_canary_ZP11.261120.006.json",
+          "sha256": "daa29c0c3ee9d9560e19a439158c66c24b74a22e9239b79ed142862fe7c565cc",
           "size_bytes": 554,
           "content_type": "application/json",
           "channel": "canary",
@@ -346,9 +346,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Felix_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Felix_canary_ZP11.261016.008.json",
-          "sha256": "614ef4f8cb4975f653dfb564d7d1a9ac8906e5bd95de6e1441f993320c97c476",
+          "filename": "Felix_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Felix_canary_ZP11.261120.006.json",
+          "sha256": "f5ff930fdcfd474689a6f0e50beb9eee99a182bae682f8587f515b135c3396ec",
           "size_bytes": 560,
           "content_type": "application/json",
           "channel": "canary",
@@ -357,9 +357,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Frankel_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Frankel_canary_ZP11.261016.008.json",
-          "sha256": "2b14fbe0a85ce9ed504d0f85a9693199d23bc967d74604e8f8b0b42c0206156e",
+          "filename": "Frankel_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Frankel_canary_ZP11.261120.006.json",
+          "sha256": "357fa8a56fe6ad2924f2372dd4dccd385ceed57c872624b0570c22fd5924a8ff",
           "size_bytes": 566,
           "content_type": "application/json",
           "channel": "canary",
@@ -368,9 +368,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Grizzly_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Grizzly_canary_ZP11.261016.008.json",
-          "sha256": "8a8902e5350d378e6e4ee9ae09b19764885807350c443a713d3de192c81325c0",
+          "filename": "Grizzly_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Grizzly_canary_ZP11.261120.006.json",
+          "sha256": "7282e38028e78f98731bd9c0c0ef053d5d909076d0cb37becb5668a58e63260f",
           "size_bytes": 570,
           "content_type": "application/json",
           "channel": "canary",
@@ -379,9 +379,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Husky_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Husky_canary_ZP11.261016.008.json",
-          "sha256": "e26084278dc29f2946834ac626723389051b2a3f0cf89aa3ff52109a7838bb9a",
+          "filename": "Husky_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Husky_canary_ZP11.261120.006.json",
+          "sha256": "0d3f452e4a787125058a5184f97d0c89143545e446462d4762cd6ac6d494a1c2",
           "size_bytes": 561,
           "content_type": "application/json",
           "channel": "canary",
@@ -390,9 +390,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Kodiak_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Kodiak_canary_ZP11.261016.008.json",
-          "sha256": "7faa5ef302014e89cfc6edfdf1244e4a9d7c736a263d799f8606b48bc08e5a15",
+          "filename": "Kodiak_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Kodiak_canary_ZP11.261120.006.json",
+          "sha256": "832d5ee6cd8fb231c7c5ed9e544196a4f7b9319003ebe9ad44d5fdc8f69e316c",
           "size_bytes": 569,
           "content_type": "application/json",
           "channel": "canary",
@@ -401,9 +401,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Komodo_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Komodo_canary_ZP11.261016.008.json",
-          "sha256": "6c295fd768558c07bc210fa85d76bb475c15d73cf5428eec067bf1bd57784f08",
+          "filename": "Komodo_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Komodo_canary_ZP11.261120.006.json",
+          "sha256": "081e14cb9bcf997de642515114a4bb2d089abf5a99ee10f61dbc04669e75583b",
           "size_bytes": 568,
           "content_type": "application/json",
           "channel": "canary",
@@ -412,9 +412,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Lynx_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Lynx_canary_ZP11.261016.008.json",
-          "sha256": "8149a57791fb82fa4d0d9c4c77229b1cc45f92369ce7607acd3df1f251acea07",
+          "filename": "Lynx_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Lynx_canary_ZP11.261120.006.json",
+          "sha256": "9d02616ea5c085994816976822366ee2db291b83a932be17cfe8d237e7e94986",
           "size_bytes": 554,
           "content_type": "application/json",
           "channel": "canary",
@@ -423,9 +423,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Mustang_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Mustang_canary_ZP11.261016.008.json",
-          "sha256": "deefc0a6564da48150ba1e2811b7dcd7f76caf4f7c0d80c91a6dc43ec61e59ad",
+          "filename": "Mustang_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Mustang_canary_ZP11.261120.006.json",
+          "sha256": "593617528e175d2ef791e27e6f2016b8013f57069d0a312b5ff86b710884d99c",
           "size_bytes": 573,
           "content_type": "application/json",
           "channel": "canary",
@@ -434,9 +434,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Panther_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Panther_canary_ZP11.261016.008.json",
-          "sha256": "52f03f59c01b438e6456f8c923c67b5a7cc34838e73b5001e94acac500e236de",
+          "filename": "Panther_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Panther_canary_ZP11.261120.006.json",
+          "sha256": "276701bff513f6df000c089fb2340ad5bb244bd0c2d85932b28188c6ca905668",
           "size_bytes": 565,
           "content_type": "application/json",
           "channel": "canary",
@@ -445,9 +445,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Rango_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Rango_canary_ZP11.261016.008.json",
-          "sha256": "68dc5efd490c1da093c7884f0d9fee72d3de4dfc76968ac540c76efee57f09ae",
+          "filename": "Rango_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Rango_canary_ZP11.261120.006.json",
+          "sha256": "8548f57b1a4959febebf5be2c9929506f455d32a8698463bacbdd38bf163ce43",
           "size_bytes": 567,
           "content_type": "application/json",
           "channel": "canary",
@@ -456,9 +456,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Shiba_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Shiba_canary_ZP11.261016.008.json",
-          "sha256": "9c62665c93611f012471cbe03de08b3d59a7fed137970f0b89495de2f208085a",
+          "filename": "Shiba_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Shiba_canary_ZP11.261120.006.json",
+          "sha256": "42fbf7d22f74fdd99c9808c813bd69aa4ac0ebc247fe3fedc81fcbacea48da2f",
           "size_bytes": 557,
           "content_type": "application/json",
           "channel": "canary",
@@ -467,9 +467,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Stallion_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Stallion_canary_ZP11.261016.008.json",
-          "sha256": "7ecf9e4cb1435b93c7cd3051a40f70c7af7af8b07467be945440dc3bc381f7bf",
+          "filename": "Stallion_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Stallion_canary_ZP11.261120.006.json",
+          "sha256": "68320f634866a24a6b20511e1e4ac74ad04b561033a8868cf343f446e48bd924",
           "size_bytes": 571,
           "content_type": "application/json",
           "channel": "canary",
@@ -478,9 +478,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tangorpro_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Tangorpro_canary_ZP11.261016.008.json",
-          "sha256": "b8f0274647e24aa93f15ba23925804e0733a552d24ecf8379bdd5fc891b0520a",
+          "filename": "Tangorpro_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Tangorpro_canary_ZP11.261120.006.json",
+          "sha256": "8b2bf6181ab93cdbebae0d2a3f005e61c044a15b120f3294366b7c68e41cc390",
           "size_bytes": 578,
           "content_type": "application/json",
           "channel": "canary",
@@ -489,9 +489,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tegu_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Tegu_canary_ZP11.261016.008.json",
-          "sha256": "cdafe85f3ecb25045667153361854d1c72a1fda3515692e5945098bdc4254165",
+          "filename": "Tegu_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Tegu_canary_ZP11.261120.006.json",
+          "sha256": "07e8e28e9a445b5c6215dcdacfbd8ad8f3c740d2baa7a58facce67f5d9d0d1ea",
           "size_bytes": 554,
           "content_type": "application/json",
           "channel": "canary",
@@ -500,9 +500,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Tokay_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Tokay_canary_ZP11.261016.008.json",
-          "sha256": "49bd41f0f1ee671914ad22dd69dedc4faea944a87c9f8239b51fcd2ef1cf73ec",
+          "filename": "Tokay_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Tokay_canary_ZP11.261120.006.json",
+          "sha256": "f5b19e8f38d0728be282a00be3ac1dd9e76509f44624d0b2e236848b49e78e12",
           "size_bytes": 557,
           "content_type": "application/json",
           "channel": "canary",
@@ -511,9 +511,9 @@
           "manufacturer": "Google"
         },
         {
-          "filename": "Yogi_canary_ZP11.261016.008.json",
-          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1217/Yogi_canary_ZP11.261016.008.json",
-          "sha256": "2f6c2f91083977d62b2ab27c8e5c079fd2257faad76568a1efd6a7afca1d9a0c",
+          "filename": "Yogi_canary_ZP11.261120.006.json",
+          "url": "https://github.com/Elcapitanoe/PIF-Config-Generator/releases/download/v26.1218/Yogi_canary_ZP11.261120.006.json",
+          "sha256": "fd614c7272b746f0bd1f7fe0f2f371d1fa4af692be5ced4f587b1380854c2252",
           "size_bytes": 563,
           "content_type": "application/json",
           "channel": "canary",
